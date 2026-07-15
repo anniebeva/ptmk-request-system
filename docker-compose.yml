@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    container_name: ptmk_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ptmk
+      POSTGRES_USER: ptmk_user
+      POSTGRES_PASSWORD: ptmk_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+
+volumes:
+  postgres_data:
