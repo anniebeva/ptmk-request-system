@@ -24,7 +24,7 @@ class ServiceRequest(models.Model):
     author = models.ForeignKey(
         Employee,
         on_delete=models.PROTECT,
-        related_name="created_requsts",
+        related_name="created_requests",
         verbose_name="Автор заявки"
     )
 
