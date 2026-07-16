@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "employees",
     "service_requests",
     "rest_framework",
+    "drf_spectacular",
 ]
 
 MIDDLEWARE = [
@@ -53,6 +54,17 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+
+REST_FRAMEWORK = {
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "PTMK Request System API",
+    "DESCRIPTION": "API системы управления заявками",
+    "VERSION": "1.0.0",
+}
 
 ROOT_URLCONF = "config.urls"
 
