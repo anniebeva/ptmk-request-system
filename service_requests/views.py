@@ -1,9 +1,22 @@
-from rest_framework.generics import CreateAPIView, ListAPIView, RetrieveAPIView, UpdateAPIView
+from django.shortcuts import get_object_or_404
+
+from rest_framework.generics import (
+    CreateAPIView,
+    ListAPIView,
+    RetrieveAPIView,
+    UpdateAPIView,
+)
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from drf_spectacular.utils import extend_schema
 
 from .models import ServiceRequest
-from .serializers import ServiceRequestSerializer
+from .serializers import (
+    ServiceRequestSerializer,
+    RequestStatusUpdateSerializer,
+)
+from .services import update_request_status
 
 
 @extend_schema(
@@ -48,16 +61,46 @@ class ServiceRequestDetailAPIView(RetrieveAPIView):
             ServiceRequest.objects
             .select_related(
                 "author",
-                "executor",
+                "executor"
             )
         )
 
 
 @extend_schema(
     tags=["Заявки"],
-    summary="Изменение статуса заявки",
-    description="Обновление статуса заявки",
+    summary="Обновление заявки",
+    description="Изменение данных заявки",
 )
-class ServiceRequestStatusUpdateAPIView(UpdateAPIView):
+class ServiceRequestUpdateAPIView(UpdateAPIView):
     queryset = ServiceRequest.objects.all()
     serializer_class = ServiceRequestSerializer
+
+
+@extend_schema(
+    tags=["Заявки"],
+    summary="Изменение статуса заявки",
+    description="Изменяет статус существующей заявки",
+    request=RequestStatusUpdateSerializer,
+    responses=ServiceRequestSerializer,
+)
+class ServiceRequestStatusUpdateAPIView(APIView):
+
+    def patch(self, request, pk):
+        service_request = get_object_or_404(
+            ServiceRequest,
+            pk=pk,
+        )
+
+        serializer = RequestStatusUpdateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        update_request_status(
+            service_request,
+            serializer.validated_data["status"]
+        )
+
+        return Response(
+            ServiceRequestSerializer(
+                service_request,
+            ).data
+        )
