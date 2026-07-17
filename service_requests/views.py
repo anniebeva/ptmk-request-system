@@ -12,13 +12,15 @@ from rest_framework.views import APIView
 from drf_spectacular.utils import extend_schema
 
 from .models import ServiceRequest
-from .reports import get_requests_by_status, get_overdue_requests_count, get_completed_requests_by_executor
+from .reports import get_requests_by_status, get_overdue_requests_count, get_completed_requests_by_executor, \
+    get_executor_overdue_requests
 from .serializers import (
     ServiceRequestSerializer,
     RequestStatusUpdateSerializer,
     RequestByStatusReportSerializer,
     OverdueRequestsCountReportSerializer,
     CompletedRequestsByExecutorReportSerializer,
+    ExecutorOverdueRequestsReportSerializer,
 )
 from .services import update_request_status
 
@@ -157,6 +159,25 @@ class CompletedRequestsByExecutorReportAPIView(APIView):
         serializer = CompletedRequestsByExecutorReportSerializer(
             report,
             many=True
+        )
+
+        return Response(serializer.data)
+
+
+@extend_schema(
+    tags=["Отчеты"],
+    summary="Просроченные заявки исполнителя в статусе «В работе»",
+    description="Возвращает просроченные заявки исполнителя, находящиеся в статусе «В работе».",
+    responses=ExecutorOverdueRequestsReportSerializer(many=True),
+)
+class ExecutorOverdueRequestsReportAPIView(APIView):
+
+    def get(self, request, executor_id):
+        report = get_executor_overdue_requests(executor_id)
+
+        serializer = ExecutorOverdueRequestsReportSerializer(
+            report,
+            many=True,
         )
 
         return Response(serializer.data)

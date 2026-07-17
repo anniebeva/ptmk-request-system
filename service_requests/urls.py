@@ -9,6 +9,7 @@ from .views import (
     RequestByStatusReportAPIView,
     OverdueRequestsCountReportAPIView,
     CompletedRequestsByExecutorReportAPIView,
+    ExecutorOverdueRequestsReportAPIView,
 )
 
 
@@ -21,4 +22,5 @@ urlpatterns = [
     path("reports/statuses/", RequestByStatusReportAPIView.as_view(), name="report-statuses"),
     path("reports/overdue-count/", OverdueRequestsCountReportAPIView.as_view(), name="report-overdue-count"),
     path("reports/completed-by-executors/", CompletedRequestsByExecutorReportAPIView.as_view(), name="report-completed-by-executors"),
+    path("reports/executors/<int:executor_id>/overdue/", ExecutorOverdueRequestsReportAPIView.as_view(), name="report-overdue-by-executor")
 ]

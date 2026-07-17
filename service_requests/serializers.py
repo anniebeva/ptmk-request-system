@@ -75,3 +75,11 @@ class CompletedRequestsByExecutorReportSerializer(serializers.Serializer):
     executor_id = serializers.IntegerField()
     executor_name = serializers.CharField()
     completed_count = serializers.IntegerField()
+
+
+class ExecutorOverdueRequestsReportSerializer(serializers.Serializer):
+    executor_id = serializers.IntegerField()
+    executor_name = serializers.CharField()
+    request_id = serializers.IntegerField()
+    request_description = serializers.CharField()
+    deadline = serializers.DateTimeField()

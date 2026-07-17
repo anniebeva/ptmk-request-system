@@ -34,3 +34,23 @@ def get_completed_requests_by_executor():
         )
         .order_by("-completed_count")
     )
+
+
+
+def get_executor_overdue_requests(executor_id):
+    return (
+        ServiceRequest.objects
+        .filter(
+            executor_id=executor_id,
+            status=RequestStatus.IN_PROGRESS,
+            deadline__lt=timezone.now(),
+        )
+        .values("executor_id")
+        .annotate(
+            executor_name=F("executor__full_name"),
+            request_id=F("id"),
+            request_description=F("description"),
+            deadline=F("deadline"),
+        )
+        .order_by("deadline")
+    )
