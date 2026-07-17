@@ -250,3 +250,76 @@ class ServiceRequestAPITestCase(APITestCase):
         response = self.client.get(url)
 
         self.assertEqual(response.status_code,404)
+
+    def test_filter_requests_by_status(self):
+        """
+        Проверяет фильтрацию заявок по статусу.
+        """
+
+        url = reverse("request-list")
+
+        response = self.client.get(url, {"status": RequestStatus.IN_PROGRESS})
+
+        self.assertEqual(response.status_code, 200)
+
+        for request in response.data:
+            self.assertEqual(
+                request["status"],
+                RequestStatus.IN_PROGRESS,
+            )
+
+    def test_filter_requests_by_executor(self):
+        """
+        Проверяет фильтрацию заявок по исполнителю.
+        """
+
+        url = reverse("request-list")
+
+        response = self.client.get(url, {"executor": self.executor.id})
+
+        self.assertEqual(response.status_code, 200)
+
+        for request in response.data:
+            self.assertEqual(
+                request["executor"],
+                self.executor.id,
+            )
+
+    def test_filter_requests_by_department(self):
+        """
+        Проверяет фильтрацию заявок по подразделению исполнителя.
+        """
+
+        url = reverse("request-list")
+
+        response = self.client.get(url, {"department": self.department.id})
+
+        self.assertEqual(response.status_code, 200)
+
+        for request in response.data:
+            executor = Employee.objects.get(id=request["executor"])
+
+            self.assertEqual(executor.department.id,self.department.id)
+
+    def test_filter_overdue_requests(self):
+        """
+        Проверяет фильтрацию просроченных заявок.
+        """
+
+        url = reverse("request-list")
+
+        response = self.client.get(
+            url,
+            {
+                "overdue": True,
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        now = timezone.now()
+
+        for request in response.data:
+            self.assertLess(request["deadline"], now)
+
+

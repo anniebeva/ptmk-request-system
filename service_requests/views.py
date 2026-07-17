@@ -8,6 +8,7 @@ from rest_framework.generics import (
 )
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from django_filters.rest_framework import DjangoFilterBackend
 
 from drf_spectacular.utils import extend_schema
 
@@ -23,6 +24,7 @@ from .serializers import (
     ExecutorOverdueRequestsReportSerializer,
 )
 from .services import update_request_status
+from .filters import ServiceRequestFilter
 
 
 @extend_schema(
@@ -42,6 +44,8 @@ class ServiceRequestCreateAPIView(CreateAPIView):
 )
 class ServiceRequestListAPIView(ListAPIView):
     serializer_class = ServiceRequestSerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = ServiceRequestFilter
 
     def get_queryset(self):
         return (
