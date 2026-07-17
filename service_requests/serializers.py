@@ -60,3 +60,18 @@ class ServiceRequestSerializer(serializers.ModelSerializer):
 
 class RequestStatusUpdateSerializer(serializers.Serializer):
     status = serializers.ChoiceField(choices=RequestStatus.choices)
+
+
+class RequestByStatusReportSerializer(serializers.Serializer):
+    status = serializers.ChoiceField(choices=RequestStatus.choices)
+    status_count = serializers.IntegerField()
+
+
+class OverdueRequestsCountReportSerializer(serializers.Serializer):
+    overdue_count = serializers.IntegerField()
+
+
+class CompletedRequestsByExecutorReportSerializer(serializers.Serializer):
+    executor_id = serializers.IntegerField()
+    executor_name = serializers.CharField()
+    completed_count = serializers.IntegerField()

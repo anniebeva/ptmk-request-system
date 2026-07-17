@@ -12,9 +12,13 @@ from rest_framework.views import APIView
 from drf_spectacular.utils import extend_schema
 
 from .models import ServiceRequest
+from .reports import get_requests_by_status, get_overdue_requests_count, get_completed_requests_by_executor
 from .serializers import (
     ServiceRequestSerializer,
     RequestStatusUpdateSerializer,
+    RequestByStatusReportSerializer,
+    OverdueRequestsCountReportSerializer,
+    CompletedRequestsByExecutorReportSerializer,
 )
 from .services import update_request_status
 
@@ -104,3 +108,55 @@ class ServiceRequestStatusUpdateAPIView(APIView):
                 service_request,
             ).data
         )
+
+
+@extend_schema(
+    tags=["Отчеты"],
+    summary="Кол-во заявок по статусу",
+    description="Возвращает кол-во заявок по каждому статусу",
+    responses=RequestByStatusReportSerializer,
+)
+class RequestByStatusReportAPIView(APIView):
+    def get(self, request):
+        report = get_requests_by_status()
+        print(list(report))
+
+        serializer = RequestByStatusReportSerializer(
+            report,
+            many=True
+        )
+
+        return Response(serializer.data)
+
+
+@extend_schema(
+    tags=["Отчеты"],
+    summary="Кол-во просроченных заявок",
+    description="Возвращает кол-во просроченных заявок",
+    responses=OverdueRequestsCountReportSerializer,
+)
+class OverdueRequestsCountReportAPIView(APIView):
+    def get(self, request):
+        report = {"overdue_count": get_overdue_requests_count()}
+
+        serializer = OverdueRequestsCountReportSerializer(report)
+
+        return Response(serializer.data)
+
+
+@extend_schema(
+    tags=["Отчеты"],
+    summary="Кол-во выполненных заявок по исполнителям",
+    description="Возвращает кол-во выполненных заявок по исполнителям",
+    responses=CompletedRequestsByExecutorReportSerializer,
+)
+class CompletedRequestsByExecutorReportAPIView(APIView):
+    def get(self, request):
+        report = get_completed_requests_by_executor()
+
+        serializer = CompletedRequestsByExecutorReportSerializer(
+            report,
+            many=True
+        )
+
+        return Response(serializer.data)
