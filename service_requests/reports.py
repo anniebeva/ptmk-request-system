@@ -1,7 +1,9 @@
 from django.db.models import Count, F
 from django.utils import timezone
+from django.shortcuts import get_object_or_404
 
 from .models import ServiceRequest, RequestStatus
+from employees.models import Employee
 
 
 def get_requests_by_status():
@@ -35,12 +37,13 @@ def get_completed_requests_by_executor():
     )
 
 
-
 def get_executor_overdue_requests(executor_id):
+    executor = get_object_or_404(Employee, id=executor_id)
+
     return (
         ServiceRequest.objects
         .filter(
-            executor_id=executor_id,
+            executor=executor,
             status=RequestStatus.IN_PROGRESS,
             deadline__lt=timezone.now(),
         )

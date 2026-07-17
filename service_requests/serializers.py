@@ -14,6 +14,11 @@ class ServiceRequestSerializer(serializers.ModelSerializer):
         read_only=True,
     )
 
+    status = serializers.ChoiceField(
+        choices=RequestStatus.choices,
+        read_only=True,
+    )
+
     class Meta:
         model = ServiceRequest
         fields = (
