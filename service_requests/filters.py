@@ -5,6 +5,11 @@ from .models import ServiceRequest, RequestStatus
 
 
 class ServiceRequestFilter(django_filters.FilterSet):
+    """
+    Фильтрация списка заявок.
+    Поддерживаемые фильтры по статусу, исполнителю, подразделениям, просроченным заявкам
+    """
+
     overdue = django_filters.BooleanFilter(method="filter_overdue")
     department = django_filters.NumberFilter(field_name="executor__department_id")
 
@@ -18,6 +23,10 @@ class ServiceRequestFilter(django_filters.FilterSet):
         ]
 
     def filter_overdue(self, queryset, name, value):
+        """
+        Возвращает только просроченные заявки.
+        """
+
         if value:
             return queryset.filter(
                 deadline__lt=timezone.now()

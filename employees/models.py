@@ -2,6 +2,10 @@ from django.db import models
 
 
 class Department(models.Model):
+    """
+    Модель подразделения компании
+    """
+
     name = models.CharField(
         max_length=100,
         unique=True,
@@ -17,6 +21,10 @@ class Department(models.Model):
 
 
 class Employee(models.Model):
+    """
+    Модель сотрудника компании
+    """
+
     full_name = models.CharField(
         max_length=255,
         verbose_name="ФИО"

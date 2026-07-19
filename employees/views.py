@@ -17,6 +17,10 @@ from .serializers import (
     summary="Список и создание отделов",
 )
 class DepartmentListCreateAPIView(ListCreateAPIView):
+    """
+    API для получения списка подразделений и создания нового подразделения
+    """
+
     queryset = Department.objects.all()
     serializer_class = DepartmentSerializer
 
@@ -26,6 +30,10 @@ class DepartmentListCreateAPIView(ListCreateAPIView):
     summary="Управление отделом",
 )
 class DepartmentDetailAPIView(RetrieveUpdateDestroyAPIView):
+    """
+    API для получения, изменения и удаления подразделения
+    """
+
     queryset = Department.objects.all()
     serializer_class = DepartmentSerializer
 
@@ -35,6 +43,10 @@ class DepartmentDetailAPIView(RetrieveUpdateDestroyAPIView):
     summary="Список и создание сотрудников",
 )
 class EmployeeListCreateAPIView(ListCreateAPIView):
+    """
+    API для получения списка и создания нового сотрудника
+    """
+
     queryset = Employee.objects.select_related("department")
     serializer_class = EmployeeSerializer
 
@@ -44,5 +56,9 @@ class EmployeeListCreateAPIView(ListCreateAPIView):
     summary="Управление сотрудником",
 )
 class EmployeeDetailAPIView(RetrieveUpdateDestroyAPIView):
+    """
+    API для получения, изменения и удаления сотрудника.
+    """
+
     queryset = Employee.objects.select_related("department")
     serializer_class = EmployeeSerializer

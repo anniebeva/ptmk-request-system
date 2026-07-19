@@ -7,6 +7,10 @@ from employees.models import Employee
 
 
 def get_requests_by_status():
+    """
+    Возвращает количество заявок в каждом статусе
+    """
+
     return (
         ServiceRequest.objects
         .values("status")
@@ -16,6 +20,10 @@ def get_requests_by_status():
 
 
 def get_overdue_requests_count():
+    """
+    Возвращает количество просроченных заявок в статусах NEW и IN_PROGRESS
+    """
+
     return (
         ServiceRequest.objects
         .filter(deadline__lt=timezone.now())
@@ -25,6 +33,10 @@ def get_overdue_requests_count():
 
 
 def get_completed_requests_by_executor():
+    """
+    Возвращает количество выполненных заявок для каждого исполнителя
+    """
+
     return (
         ServiceRequest.objects
         .filter(status=RequestStatus.DONE)
@@ -38,6 +50,11 @@ def get_completed_requests_by_executor():
 
 
 def get_executor_overdue_requests(executor_id):
+    """
+    Возвращает список просроченных заявок конкретного исполнителя
+    Если исполнитель не существует, возвращается ошибка 404
+    """
+
     executor = get_object_or_404(Employee, id=executor_id)
 
     return (

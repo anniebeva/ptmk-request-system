@@ -4,16 +4,20 @@ from .models import Department, Employee
 
 
 class DepartmentSerializer(serializers.ModelSerializer):
+    """
+    Сериализатор для создания и отображения подразделений
+    """
 
     class Meta:
         model = Department
-        fields = (
-            "id",
-            "name",
-        )
+        fields = ("id", "name")
 
 
 class EmployeeSerializer(serializers.ModelSerializer):
+    """
+    Сериализатор для создания и отображения сотрудников
+    """
+
     department_name = serializers.CharField(
         source="department.name",
         read_only=True,

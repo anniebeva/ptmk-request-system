@@ -33,7 +33,10 @@ from .filters import ServiceRequestFilter
     description="Создание новой заявки в системе",
 )
 class ServiceRequestCreateAPIView(CreateAPIView):
-    queryset = ServiceRequest.objects.all()
+    """
+    API для созданию новой заявки
+    """
+
     serializer_class = ServiceRequestSerializer
 
 
@@ -43,6 +46,11 @@ class ServiceRequestCreateAPIView(CreateAPIView):
     description="Получение списка всех заявок",
 )
 class ServiceRequestListAPIView(ListAPIView):
+    """
+    API для получения списка заявок
+    Поддерживает фильтрацию по статусу, исполнителю, подразделению, просроченным заявкам
+    """
+
     serializer_class = ServiceRequestSerializer
     filter_backends = [DjangoFilterBackend]
     filterset_class = ServiceRequestFilter
@@ -64,6 +72,11 @@ class ServiceRequestListAPIView(ListAPIView):
     description="Получение информации о конкретной заявке",
 )
 class ServiceRequestDetailAPIView(RetrieveAPIView):
+    """
+    API для получения списка заявок
+    Поддерживает фильтрацию по статусу, исполнителю, подразделению, просроченным заявкам
+    """
+
     serializer_class = ServiceRequestSerializer
 
     def get_queryset(self):
@@ -82,6 +95,11 @@ class ServiceRequestDetailAPIView(RetrieveAPIView):
     description="Изменение данных заявки",
 )
 class ServiceRequestUpdateAPIView(UpdateAPIView):
+    """
+    API для обновления данных заявки.
+    Изменение номера и автора заявки запрещено, для выполненных заявок запрещена смена исполнителя
+    """
+
     queryset = ServiceRequest.objects.all()
     serializer_class = ServiceRequestSerializer
 
@@ -94,6 +112,9 @@ class ServiceRequestUpdateAPIView(UpdateAPIView):
     responses=ServiceRequestSerializer,
 )
 class ServiceRequestStatusUpdateAPIView(APIView):
+    """
+    API для изменения статуса заявки
+    """
 
     def patch(self, request, pk):
         service_request = get_object_or_404(
@@ -123,9 +144,12 @@ class ServiceRequestStatusUpdateAPIView(APIView):
     responses=RequestByStatusReportSerializer,
 )
 class RequestByStatusReportAPIView(APIView):
+    """
+    Возвращает количество заявок в каждом статусе
+    """
+
     def get(self, request):
         report = get_requests_by_status()
-        print(list(report))
 
         serializer = RequestByStatusReportSerializer(
             report,
@@ -142,6 +166,10 @@ class RequestByStatusReportAPIView(APIView):
     responses=OverdueRequestsCountReportSerializer,
 )
 class OverdueRequestsCountReportAPIView(APIView):
+    """
+    Возвращает количество просроченных заявок
+    """
+
     def get(self, request):
         report = {"overdue_count": get_overdue_requests_count()}
 
@@ -157,6 +185,10 @@ class OverdueRequestsCountReportAPIView(APIView):
     responses=CompletedRequestsByExecutorReportSerializer,
 )
 class CompletedRequestsByExecutorReportAPIView(APIView):
+    """
+    Возвращает количество выполненных заявок для каждого исполнителя
+    """
+
     def get(self, request):
         report = get_completed_requests_by_executor()
 
@@ -175,6 +207,9 @@ class CompletedRequestsByExecutorReportAPIView(APIView):
     responses=ExecutorOverdueRequestsReportSerializer(many=True),
 )
 class ExecutorOverdueRequestsReportAPIView(APIView):
+    """
+    Возвращает просроченные заявки конкретного исполнителя в статусе IN_PROGRESS
+    """
 
     def get(self, request, executor_id):
         report = get_executor_overdue_requests(executor_id)

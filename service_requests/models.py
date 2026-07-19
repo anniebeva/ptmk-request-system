@@ -4,12 +4,22 @@ from employees.models import Employee
 
 
 class RequestStatus(models.TextChoices):
+    """
+    Модель статусов заявки
+    Допустимые статусы: NEW, IN_PROGRESS, DONE
+    """
+
     NEW = "NEW", "Новая"
     IN_PROGRESS = "IN_PROGRESS", "В работе"
     DONE = "DONE", "Выполнена"
 
 
 class ServiceRequest(models.Model):
+    """
+    Модель заявки на выполнение работ
+    Содержит информацию о заявителе, исполнителе, описании задачи, сроке выполнения и текущем статусе
+    """
+
     number = models.CharField(
         max_length=50,
         unique=True,
@@ -54,5 +64,5 @@ class ServiceRequest(models.Model):
         verbose_name = "Заявка"
         verbose_name_plural = "Заявки"
 
-        def __str__(self):
-            return self.number
+    def __str__(self):
+        return self.number
