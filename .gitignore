@@ -1,9 +1,12 @@
 # Python
 __pycache__/
 *.py[cod]
+*$py.class
 
 # Virtual environment
 .venv/
+venv/
+env/
 
 # Django
 *.log
@@ -13,7 +16,17 @@ staticfiles/
 
 # Environment
 .env
+.env.*
 
 # IDE
 .idea/
 .vscode/
+
+# Test / coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
