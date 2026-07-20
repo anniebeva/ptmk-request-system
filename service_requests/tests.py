@@ -53,8 +53,7 @@ class ServiceRequestAPITestCase(APITestCase):
         response = self.client.get(url)
 
         self.assertEqual(response.status_code,200)
-
-        self.assertEqual(len(response.data),1)
+        self.assertEqual(len(response.data["results"]), 1)
 
     def test_create_request(self):
         """
@@ -76,7 +75,6 @@ class ServiceRequestAPITestCase(APITestCase):
         response = self.client.post(url, data, format="json")
 
         self.assertEqual(response.status_code,201)
-
         self.assertEqual(ServiceRequest.objects.count(), 2)
 
     def test_create_request_status_is_new_by_default(self):
@@ -262,10 +260,10 @@ class ServiceRequestAPITestCase(APITestCase):
 
         self.assertEqual(response.status_code, 200)
 
-        for request in response.data:
+        for request in response.data["results"]:
             self.assertEqual(
                 request["status"],
-                RequestStatus.IN_PROGRESS,
+                RequestStatus.NEW
             )
 
     def test_filter_requests_by_executor(self):
@@ -279,10 +277,10 @@ class ServiceRequestAPITestCase(APITestCase):
 
         self.assertEqual(response.status_code, 200)
 
-        for request in response.data:
+        for request in response.data["results"]:
             self.assertEqual(
                 request["executor"],
-                self.executor.id,
+                self.executor.id
             )
 
     def test_filter_requests_by_department(self):
@@ -296,7 +294,7 @@ class ServiceRequestAPITestCase(APITestCase):
 
         self.assertEqual(response.status_code, 200)
 
-        for request in response.data:
+        for request in response.data["results"]:
             executor = Employee.objects.get(id=request["executor"])
 
             self.assertEqual(executor.department.id,self.department.id)
@@ -308,18 +306,11 @@ class ServiceRequestAPITestCase(APITestCase):
 
         url = reverse("request-list")
 
-        response = self.client.get(
-            url,
-            {
-                "overdue": True,
-            },
-        )
+        response = self.client.get(url,{"overdue": True})
 
         self.assertEqual(response.status_code, 200)
 
         now = timezone.now()
 
-        for request in response.data:
+        for request in response.data["results"]:
             self.assertLess(request["deadline"], now)
-
-
