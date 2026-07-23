@@ -28,9 +28,7 @@ class ServiceRequestFilter(django_filters.FilterSet):
         """
 
         if value:
-            return queryset.filter(
-                deadline__lt=timezone.now()
-            ).exclude(
+            return queryset.filter(deadline__lt=timezone.now()).exclude(
                 status=RequestStatus.DONE
             )
 

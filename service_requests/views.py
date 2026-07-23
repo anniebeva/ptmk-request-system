@@ -13,8 +13,12 @@ from django_filters.rest_framework import DjangoFilterBackend
 from drf_spectacular.utils import extend_schema
 
 from .models import ServiceRequest
-from .reports import get_requests_by_status, get_overdue_requests_count, get_completed_requests_by_executor, \
-    get_executor_overdue_requests
+from .reports import (
+    get_requests_by_status,
+    get_overdue_requests_count,
+    get_completed_requests_by_executor,
+    get_executor_overdue_requests,
+)
 from .serializers import (
     ServiceRequestSerializer,
     RequestStatusUpdateSerializer,
@@ -56,14 +60,10 @@ class ServiceRequestListAPIView(ListAPIView):
     filterset_class = ServiceRequestFilter
 
     def get_queryset(self):
-        return (
-            ServiceRequest.objects
-            .select_related(
-                "author",
-                "executor",
-            )
-            .order_by("-created_at")
-        )
+        return ServiceRequest.objects.select_related(
+            "author",
+            "executor",
+        ).order_by("-created_at")
 
 
 @extend_schema(
@@ -80,13 +80,7 @@ class ServiceRequestDetailAPIView(RetrieveAPIView):
     serializer_class = ServiceRequestSerializer
 
     def get_queryset(self):
-        return (
-            ServiceRequest.objects
-            .select_related(
-                "author",
-                "executor"
-            )
-        )
+        return ServiceRequest.objects.select_related("author", "executor")
 
 
 @extend_schema(
@@ -125,10 +119,7 @@ class ServiceRequestStatusUpdateAPIView(APIView):
         serializer = RequestStatusUpdateSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        update_request_status(
-            service_request,
-            serializer.validated_data["status"]
-        )
+        update_request_status(service_request, serializer.validated_data["status"])
 
         return Response(
             ServiceRequestSerializer(
@@ -151,10 +142,7 @@ class RequestByStatusReportAPIView(APIView):
     def get(self, request):
         report = get_requests_by_status()
 
-        serializer = RequestByStatusReportSerializer(
-            report,
-            many=True
-        )
+        serializer = RequestByStatusReportSerializer(report, many=True)
 
         return Response(serializer.data)
 
@@ -192,10 +180,7 @@ class CompletedRequestsByExecutorReportAPIView(APIView):
     def get(self, request):
         report = get_completed_requests_by_executor()
 
-        serializer = CompletedRequestsByExecutorReportSerializer(
-            report,
-            many=True
-        )
+        serializer = CompletedRequestsByExecutorReportSerializer(report, many=True)
 
         return Response(serializer.data)
 

@@ -20,10 +20,6 @@ class EmployeeAdmin(admin.ModelAdmin):
         "position",
     )
 
-    list_filter = (
-        "department",
-    )
+    list_filter = ("department",)
 
-    search_fields = (
-        "full_name",
-    )
+    search_fields = ("full_name",)

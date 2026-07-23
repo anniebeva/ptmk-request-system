@@ -88,11 +88,7 @@ class EmployeeDetailAPIView(RetrieveUpdateDestroyAPIView):
             self.perform_destroy(instance)
         except ProtectedError:
             return Response(
-                {
-                    "detail": (
-                        "Нельзя удалить сотрудника, так как он связан с заявками"
-                    )
-                },
+                {"detail": ("Нельзя удалить сотрудника, так как он связан с заявками")},
                 status=status.HTTP_409_CONFLICT,
             )
 

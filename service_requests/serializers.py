@@ -64,10 +64,7 @@ class ServiceRequestSerializer(serializers.ModelSerializer):
                 {"author": "Нельзя изменить автора заявки"}
             )
 
-        if (
-                instance.status == RequestStatus.DONE
-                and new_executor != instance.executor
-        ):
+        if instance.status == RequestStatus.DONE and new_executor != instance.executor:
             raise serializers.ValidationError(
                 {"executor": "Нельзя изменить исполнителя выполненной заявки"}
             )

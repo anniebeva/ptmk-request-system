@@ -35,7 +35,7 @@ class ServiceRequest(models.Model):
         Employee,
         on_delete=models.PROTECT,
         related_name="created_requests",
-        verbose_name="Автор заявки"
+        verbose_name="Автор заявки",
     )
 
     executor = models.ForeignKey(
@@ -60,7 +60,7 @@ class ServiceRequest(models.Model):
         verbose_name="Статус",
     )
 
-    class Meta():
+    class Meta:
         verbose_name = "Заявка"
         verbose_name_plural = "Заявки"
 

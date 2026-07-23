@@ -7,9 +7,7 @@ class Department(models.Model):
     """
 
     name = models.CharField(
-        max_length=100,
-        unique=True,
-        verbose_name="Название подразделения"
+        max_length=100, unique=True, verbose_name="Название подразделения"
     )
 
     class Meta:
@@ -25,22 +23,16 @@ class Employee(models.Model):
     Модель сотрудника компании
     """
 
-    full_name = models.CharField(
-        max_length=255,
-        verbose_name="ФИО"
-    )
+    full_name = models.CharField(max_length=255, verbose_name="ФИО")
 
     department = models.ForeignKey(
         Department,
         on_delete=models.PROTECT,
         related_name="employees",
-        verbose_name="Подразделение"
+        verbose_name="Подразделение",
     )
 
-    position = models.CharField(
-        max_length=100,
-        verbose_name="Должность"
-    )
+    position = models.CharField(max_length=100, verbose_name="Должность")
 
     class Meta:
         verbose_name = "Сотрудник"

@@ -12,8 +12,7 @@ def get_requests_by_status():
     """
 
     return (
-        ServiceRequest.objects
-        .values("status")
+        ServiceRequest.objects.values("status")
         .annotate(status_count=Count("id"))
         .order_by("status")
     )
@@ -25,8 +24,7 @@ def get_overdue_requests_count():
     """
 
     return (
-        ServiceRequest.objects
-        .filter(deadline__lt=timezone.now())
+        ServiceRequest.objects.filter(deadline__lt=timezone.now())
         .exclude(status="DONE")
         .count()
     )
@@ -38,8 +36,7 @@ def get_completed_requests_by_executor():
     """
 
     return (
-        ServiceRequest.objects
-        .filter(status=RequestStatus.DONE)
+        ServiceRequest.objects.filter(status=RequestStatus.DONE)
         .values("executor_id")
         .annotate(
             executor_name=F("executor__full_name"),
@@ -58,8 +55,7 @@ def get_executor_overdue_requests(executor_id):
     executor = get_object_or_404(Employee, id=executor_id)
 
     return (
-        ServiceRequest.objects
-        .filter(
+        ServiceRequest.objects.filter(
             executor=executor,
             status=RequestStatus.IN_PROGRESS,
             deadline__lt=timezone.now(),

@@ -20,18 +20,12 @@ class Command(BaseCommand):
         self.create_employees(fake)
         self.create_requests(fake)
 
-        self.stdout.write(
-            self.style.SUCCESS(
-                "Test data generated successfully"
-            )
-        )
+        self.stdout.write(self.style.SUCCESS("Test data generated successfully"))
 
     @transaction.atomic
     def create_departments(self):
         if Department.objects.exists():
-            self.stdout.write(
-                "Departments already exist"
-            )
+            self.stdout.write("Departments already exist")
             return
 
         department_names = [
@@ -61,23 +55,15 @@ class Command(BaseCommand):
             batch_size=100,
         )
 
-        self.stdout.write(
-            self.style.SUCCESS(
-                f"{len(departments)} departments created"
-            )
-        )
+        self.stdout.write(self.style.SUCCESS(f"{len(departments)} departments created"))
 
     @transaction.atomic
     def create_employees(self, fake):
         if Employee.objects.exists():
-            self.stdout.write(
-                "Employees already exist"
-            )
+            self.stdout.write("Employees already exist")
             return
 
-        departments = list(
-            Department.objects.all()
-        )
+        departments = list(Department.objects.all())
 
         positions = [
             "Backend Developer",
@@ -96,9 +82,7 @@ class Command(BaseCommand):
             employees.append(
                 Employee(
                     full_name=fake.name(),
-                    department=random.choice(
-                        departments
-                    ),
+                    department=random.choice(departments),
                     position=random.choice(positions),
                 )
             )
@@ -108,11 +92,7 @@ class Command(BaseCommand):
             batch_size=500,
         )
 
-        self.stdout.write(
-            self.style.SUCCESS(
-                "1000 employees created"
-            )
-        )
+        self.stdout.write(self.style.SUCCESS("1000 employees created"))
 
     @transaction.atomic
     def create_requests(self, fake):
@@ -176,5 +156,4 @@ class Command(BaseCommand):
                 batch_size=batch_size,
             )
 
-        self.stdout.write(
-            self.style.SUCCESS(f"{total_requests} requests created"))
+        self.stdout.write(self.style.SUCCESS(f"{total_requests} requests created"))

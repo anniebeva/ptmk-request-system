@@ -16,15 +16,11 @@ def update_request_status(request: ServiceRequest, new_status: str) -> ServiceRe
     if new_status not in RequestStatus.values:
         raise ValidationError("Некорректный статус")
 
-    if (request.status == RequestStatus.NEW and new_status == RequestStatus.DONE):
-        raise ValidationError(
-            "Нельзя перевести новую заявку сразу в выполненную"
-        )
+    if request.status == RequestStatus.NEW and new_status == RequestStatus.DONE:
+        raise ValidationError("Нельзя перевести новую заявку сразу в выполненную")
 
     if request.status == RequestStatus.DONE:
-        raise ValidationError(
-            "Нельзя изменить статус выполненной заявки"
-        )
+        raise ValidationError("Нельзя изменить статус выполненной заявки")
 
     request.status = new_status
     request.save(update_fields=["status"])
